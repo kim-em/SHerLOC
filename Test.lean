@@ -10,7 +10,7 @@ open System IO FilePath Process FS Std
 def main (_ : List String) : IO UInt32 := do
   let o ← output { cmd := "ls", args := #["Tests"] }
   let files := o.stdout.splitOn "\n"
-  let files := files.filter fun s => s.takeRight 5 = ".mlir"
+  let files := files.filter fun s => s.endsWith ".mlir"
   let mut passed := []
   let mut failed := []
   for file in files do
